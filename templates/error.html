@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="panel">
+
+    <h1>Database Unavailable</h1>
+
+    <p>
+        Check that PostgreSQL is running,
+        the connection environment variables
+        are correct, and the Phase 2 SQL
+        scripts have been executed.
+    </p>
+
+    <a
+        class="secondary"
+        href="{{ url_for('home') }}"
+    >
+        Try Again
+    </a>
+
+</section>
+
+{% endblock %}

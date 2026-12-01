@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Hotel Management System - Local Configuration
+.env.*
+!.env.example
+
+# Private project documents
+private/

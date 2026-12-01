@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+
+{% block title %}
+Reservation Search | Hotel Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="intro">
+
+    <p class="eyebrow">
+        OPERATIONS DASHBOARD
+    </p>
+
+    <h1>Hotel Overview</h1>
+
+    <p class="muted">
+        View live database totals and find reservations
+        by guest, room, or reservation ID.
+    </p>
+
+</div>
+
+
+<!-- Dashboard Statistics -->
+
+<div class="stats">
+
+    {% for label, value in [
+        ('Rooms', counts.rooms),
+        ('Guests', counts.guests),
+        ('Reservations', counts.reservations),
+        ('Maintenance Requests', counts.maintenance)
+    ] %}
+
+    <div class="stat">
+
+        <span>{{ label }}</span>
+
+        <strong>{{ value }}</strong>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- Search Form -->
+
+<section class="panel">
+
+    <h2>Search Reservations</h2>
+
+    <form
+        method="get"
+        action="{{ url_for('search.reservations') }}"
+        class="search-form"
+    >
+
+        <div class="field">
+
+            <label for="q">
+                Guest Name, Room Number, or Reservation ID
+            </label>
+
+            <input
+                id="q"
+                name="q"
+                value="{{ keyword }}"
+                placeholder="e.g. Maya or 101"
+            >
+
+        </div>
+
+
+        <div class="field">
+
+            <label for="status">
+                Reservation Status
+            </label>
+
+            <select id="status" name="status">
+
+                <option value="">
+                    All Statuses
+                </option>
+
+                {% for item in statuses %}
+
+                <option
+                    value="{{ item }}"
+                    {% if status == item %}selected{% endif %}
+                >
+                    {{ item.replace('_', ' ') | title }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+
+        <button type="submit">
+            Search
+        </button>
+
+        <a
+            class="secondary"
+            href="{{ url_for('search.reservations') }}"
+        >
+            Clear
+        </a>
+
+    </form>
+
+</section>
+
+
+<!-- Reservation Results -->
+
+<section class="panel">
+
+    <div class="results-header">
+
+        <h2>Reservation Records</h2>
+
+        <span>
+            {{ rows | length }} result(s)
+        </span>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Room Type</th>
+                    <th>Check-in</th>
+                    <th>Check-out</th>
+                    <th>Guests</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for row in rows %}
+
+                <tr>
+
+                    <td>{{ row.reservation_id }}</td>
+
+                    <td>{{ row.guest_name }}</td>
+
+                    <td>{{ row.room_number }}</td>
+
+                    <td>{{ row.type_name }}</td>
+
+                    <td>{{ row.check_in_date }}</td>
+
+                    <td>{{ row.check_out_date }}</td>
+
+                    <td>{{ row.num_guests }}</td>
+
+                    <td>
+
+                        <span class="status {{ row.status }}">
+
+                            {{ row.status.replace('_', ' ') | title }}
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="8" class="empty">
+
+                        No matching reservations.
+                        Try another search.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

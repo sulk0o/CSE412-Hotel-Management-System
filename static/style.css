@@ -1,0 +1,300 @@
+:root {
+    font-family: Arial, sans-serif;
+    color: #172b3d;
+    background: #f3f6f9;
+    line-height: 1.5;
+
+    --navy: #18344b;
+    --accent: #176d79;
+    --line: #dce5eb;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* Header */
+.site-header {
+    background: var(--navy);
+    color: white;
+}
+
+.header-inner {
+    max-width: 1280px;
+    margin: auto;
+    padding: 18px 28px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    font-size: 20px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+nav a {
+    color: #e3f1f4;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+
+/* Main Content */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 30px 28px;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    color: var(--accent);
+    margin: 0;
+}
+
+h1 {
+    font-size: 32px;
+    margin: 5px 0;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 18px;
+}
+
+.muted {
+    color: #526574;
+    margin: 0 0 24px;
+}
+
+
+/* Dashboard Cards */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat,
+.panel {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.stat span {
+    color: #526574;
+    font-size: 14px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 30px;
+    color: var(--navy);
+    margin-top: 6px;
+}
+
+.panel {
+    margin-bottom: 22px;
+}
+
+
+/* Search Form */
+.search-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+}
+
+.field {
+    flex: 1;
+    min-width: 200px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+input,
+select {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #aabac6;
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: white;
+    color: #172b3d;
+    font: inherit;
+}
+
+
+/* Buttons */
+button,
+.secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 6px;
+    min-height: 42px;
+    padding: 8px 18px;
+
+    font: inherit;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button {
+    background: var(--accent);
+    color: white;
+    border: 1px solid var(--accent);
+}
+
+button:hover {
+    background: #10525b;
+}
+
+.secondary {
+    color: var(--navy);
+    border: 1px solid #aabac6;
+    background: white;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #64bbc8;
+    outline-offset: 2px;
+}
+
+
+/* Results Table */
+.results-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.results-header span {
+    color: #526574;
+    font-size: 14px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 14px;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+}
+
+th {
+    background: #eef3f6;
+    color: #28465c;
+}
+
+tbody tr:hover {
+    background: #f5f9fa;
+}
+
+
+/* Reservation Status */
+.status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: #e8edf1;
+    color: #344c61;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status.confirmed,
+.status.checked_in {
+    background: #dcefe7;
+    color: #1e6144;
+}
+
+.status.pending {
+    background: #fff0cf;
+    color: #805708;
+}
+
+.status.cancelled {
+    background: #fbe2e2;
+    color: #963939;
+}
+
+.empty {
+    text-align: center;
+    padding: 30px;
+    color: #526574;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: #526574;
+    font-size: 13px;
+    padding: 10px 20px 30px;
+}
+
+/* Responsive Layout */
+@media (max-width: 760px) {
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .container {
+        padding: 20px 14px;
+    }
+
+    .header-inner {
+        padding: 16px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .field {
+        min-width: 100%;
+    }
+
+}
