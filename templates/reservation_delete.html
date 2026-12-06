@@ -1,0 +1,219 @@
+{% extends "base.html" %}
+
+{% block title %}
+Delete Reservation #{{ reservation.reservation_id }} | Hotel Management System
+{% endblock %}
+
+{% block content %}
+
+<div class="intro">
+
+    <p class="eyebrow">
+        DELETE
+    </p>
+
+    <h1>Delete Reservation #{{ reservation.reservation_id }}</h1>
+
+    <p class="muted">
+        Review the reservation below before removing it.
+        Deleting a reservation cannot be undone.
+    </p>
+
+</div>
+
+
+<!-- Error Message -->
+
+{% if error %}
+
+<div class="alert error" role="alert">
+    {{ error }}
+</div>
+
+{% endif %}
+
+
+<!-- Reservation Details -->
+
+<section class="panel">
+
+    <h2>Reservation Details</h2>
+
+    <dl class="details">
+
+        <dt>Guest</dt>
+        <dd>
+            {{ reservation.guest_name }}
+            ({{ reservation.guest_email }})
+        </dd>
+
+        <dt>Room</dt>
+        <dd>
+            Room {{ reservation.room_number }}
+            · {{ reservation.type_name }}
+        </dd>
+
+        <dt>Dates</dt>
+        <dd>
+            {{ reservation.check_in_date }}
+            to {{ reservation.check_out_date }}
+        </dd>
+
+        <dt>Guests</dt>
+        <dd>{{ reservation.num_guests }}</dd>
+
+        <dt>Reservation Status</dt>
+        <dd>
+            <span class="status {{ reservation.status }}">
+                {{ reservation.status.replace('_', ' ') | title }}
+            </span>
+        </dd>
+
+        <dt>Room Status</dt>
+        <dd>
+            <span class="status room-{{ reservation.room_status }}">
+                {{ reservation.room_status | title }}
+            </span>
+        </dd>
+
+    </dl>
+
+</section>
+
+
+<!-- Linked Payment Records -->
+
+<section class="panel">
+
+    <div class="results-header">
+
+        <h2>Linked Payment Records</h2>
+
+        <span>
+            {{ payments | length }} payment record(s)
+        </span>
+
+    </div>
+
+    {% if payments %}
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Payment ID</th>
+                    <th>Amount</th>
+                    <th>Payment Date</th>
+                    <th>Method</th>
+                    <th>Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for payment in payments %}
+
+                <tr>
+
+                    <td>{{ payment.payment_id }}</td>
+
+                    <td>${{ payment.amount }}</td>
+
+                    <td>{{ payment.payment_date }}</td>
+
+                    <td>{{ payment.method.replace('_', ' ') | title }}</td>
+
+                    <td>{{ payment.status | title }}</td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <p class="muted no-margin">
+        No payment records reference this reservation.
+    </p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- Delete Form -->
+
+<section class="panel">
+
+    <h2>Confirm Delete</h2>
+
+    <form
+        method="post"
+        action="{{ url_for('delete.delete_reservation', reservation_id=reservation.reservation_id) }}"
+    >
+
+        {% if payments %}
+
+        <p class="muted">
+            The payment table references this reservation through a
+            foreign key, so the database will not delete the
+            reservation while its payment records still exist.
+        </p>
+
+        <label class="check" for="delete_payments">
+
+            <input
+                id="delete_payments"
+                name="delete_payments"
+                type="checkbox"
+                value="yes"
+            >
+
+            Also delete the {{ payments | length }} linked
+            payment record(s)
+
+        </label>
+
+        {% endif %}
+
+        {% if reservation.status == 'checked_in' %}
+
+        <p class="muted">
+            This guest is currently checked in. Deleting the
+            reservation also sets room {{ reservation.room_number }}
+            back to available.
+        </p>
+
+        {% endif %}
+
+        <div class="form-actions">
+
+            <button type="submit" class="danger">
+                Delete Reservation
+            </button>
+
+            <a
+                class="secondary"
+                href="{{ url_for('manage.manage') }}"
+            >
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

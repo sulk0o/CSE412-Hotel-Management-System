@@ -28,9 +28,7 @@ builds upon the hotel database developed in Phase 2.
 - Multi-table JOIN queries
 - Create new reservations (INSERT)
 - Update reservation status and guest count (UPDATE)
-
-The delete feature will be integrated
-when that team member completes their part.
+- Delete reservations and their payment records (DELETE)
 
 ## Insert / Update Feature
 
@@ -69,6 +67,34 @@ The room's status is kept in sync with the guest's stay:
 - `templates/manage.html` — reservation list
 - `templates/reservation_new.html` — insert form
 - `templates/reservation_edit.html` — update form
+
+## Delete Feature
+
+Each row on the Manage Reservations page has
+a Delete button. It opens a confirmation page
+that shows the reservation, the room's status,
+and every payment record linked to the reservation.
+
+### Delete Reservation (DELETE)
+
+The delete runs in one transaction:
+
+- A reservation with no payment records is deleted directly
+- The `payment` table references `reservation` through the
+  `fk_payment_reservation` FOREIGN KEY, which has no
+  `ON DELETE` rule. The app does not block the delete itself:
+  if payment records still exist, the database rejects the
+  `DELETE` and the app shows the reason
+- Ticking "Also delete the linked payment record(s)" deletes
+  the payment rows first and then the reservation. If either
+  statement fails, both are rolled back
+- Deleting a checked-in reservation marks the room as available
+- Rooms under maintenance are never changed
+
+### Code
+
+- `routes/delete.py` — blueprint `delete_bp`
+- `templates/reservation_delete.html` — confirmation page
 
 ## Database Tables
 
@@ -137,6 +163,7 @@ Feature pages:
 | Manage Reservations | http://127.0.0.1:5000/manage |
 | New Reservation | http://127.0.0.1:5000/reservations/new |
 | Update a Reservation | http://127.0.0.1:5000/reservations/31/edit (replace 31 with a reservation ID) |
+| Delete a Reservation | http://127.0.0.1:5000/reservations/31/delete (replace 31 with a reservation ID) |
 
 ## Collaboration
 

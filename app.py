@@ -5,6 +5,7 @@ import psycopg2
 
 from routes.search import search_bp
 from routes.manage import manage_bp
+from routes.delete import delete_bp
 
 def create_app():
 
@@ -12,6 +13,7 @@ def create_app():
 
     app.register_blueprint(search_bp)
     app.register_blueprint(manage_bp)
+    app.register_blueprint(delete_bp)
 
     # Register additional feature blueprints here
 

@@ -9,14 +9,14 @@ Manage Reservations | Hotel Management System
 <div class="intro">
 
     <p class="eyebrow">
-        INSERT / UPDATE
+        INSERT / UPDATE / DELETE
     </p>
 
     <h1>Manage Reservations</h1>
 
     <p class="muted">
-        Create new reservations and update the status
-        or guest count of existing ones.
+        Create new reservations, update the status or guest
+        count of existing ones, and delete reservations.
     </p>
 
 </div>
@@ -34,6 +34,16 @@ Manage Reservations | Hotel Management System
 
 <div class="alert success" role="status">
     Reservation #{{ updated }} was updated.
+    {{ room_note }}
+</div>
+
+{% elif deleted %}
+
+<div class="alert success" role="status">
+    Reservation #{{ deleted }} was deleted.
+    {% if payments %}
+    {{ payments }} linked payment record(s) were also deleted.
+    {% endif %}
     {{ room_note }}
 </div>
 
@@ -124,12 +134,23 @@ Manage Reservations | Hotel Management System
 
                     <td>
 
-                        <a
-                            class="secondary small"
-                            href="{{ url_for('manage.edit_reservation', reservation_id=row.reservation_id) }}"
-                        >
-                            Update
-                        </a>
+                        <div class="row-actions">
+
+                            <a
+                                class="secondary small"
+                                href="{{ url_for('manage.edit_reservation', reservation_id=row.reservation_id) }}"
+                            >
+                                Update
+                            </a>
+
+                            <a
+                                class="secondary small danger"
+                                href="{{ url_for('delete.delete_reservation', reservation_id=row.reservation_id) }}"
+                            >
+                                Delete
+                            </a>
+
+                        </div>
 
                     </td>
 

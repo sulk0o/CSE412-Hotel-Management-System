@@ -299,6 +299,8 @@ def manage():
 
     created = parse_int(request.args.get("created"))
     updated = parse_int(request.args.get("updated"))
+    deleted = parse_int(request.args.get("deleted"))
+    payments = parse_int(request.args.get("payments"))
     room_note = request.args.get("room_note", "").strip()
 
     with get_db() as connection:
@@ -340,6 +342,8 @@ def manage():
         rows=rows,
         created=created,
         updated=updated,
+        deleted=deleted,
+        payments=payments,
         room_note=room_note
     )
 

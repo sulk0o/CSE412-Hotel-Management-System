@@ -431,3 +431,50 @@ tbody tr.highlight:hover {
     }
 
 }
+
+/* Delete feature */
+
+/* Update and Delete side by side in a table row */
+.row-actions {
+    display: flex;
+    gap: 8px;
+}
+
+/* Destructive actions */
+button.danger {
+    background: #b3392f;
+    border-color: #b3392f;
+}
+
+button.danger:hover {
+    background: #8f2b23;
+}
+
+.secondary.danger {
+    color: #963939;
+    border-color: #efb4b4;
+}
+
+.secondary.danger:hover {
+    background: #fbe2e2;
+}
+
+/* Checkbox with its label on one line */
+.check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    margin: 0 0 16px;
+}
+
+.check input {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    flex: none;
+}
+
+.muted.no-margin {
+    margin: 0;
+}
